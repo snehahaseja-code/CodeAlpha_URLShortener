@@ -14,4 +14,4 @@ function isValidAlias(alias) {
   return ALIAS_REGEX.test(alias);
 }
 
-module.exports = { isValidUrl, isValidAlias, ALIAS_REGEX };
+module.exports = { isValidUrl, isValidAlias };

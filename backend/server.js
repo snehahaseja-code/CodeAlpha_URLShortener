@@ -29,11 +29,6 @@ app.use(
 );
 app.use(express.json());
 
-// Health check - handy for Render/Railway uptime checks
-app.get('/health', (req, res) => {
-  res.status(200).json({ success: true, status: 'ok' });
-});
-
 // REST API
 app.use('/api', urlRoutes);
 

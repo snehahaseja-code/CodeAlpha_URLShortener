@@ -4,12 +4,14 @@
 
 # 🔗 CodeAlpha URL Shortener
 
-### A Secure & Feature-Rich URL Shortener REST API
+### A Modern URL Shortener Web Application
 
 [![Node.js](https://img.shields.io/badge/Node.js-22.x-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Express.js](https://img.shields.io/badge/Express.js-Backend-000000?style=for-the-badge&logo=express)](https://expressjs.com/)
+[![React](https://img.shields.io/badge/React-Frontend-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-Build_Tool-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-Styling-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite)](https://www.sqlite.org/)
-[![JWT](https://img.shields.io/badge/JWT-Authentication-000000?style=for-the-badge&logo=jsonwebtokens)](https://jwt.io/)
 [![REST API](https://img.shields.io/badge/API-REST-0096D6?style=for-the-badge)](#)
 [![GitHub](https://img.shields.io/badge/GitHub-snehahaseja--code-181717?style=for-the-badge&logo=github)](https://github.com/snehahaseja-code)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Sneha%20Haseja-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/sneha-haseja)
@@ -22,30 +24,34 @@ Developed as part of the **CodeAlpha Backend Development Internship**.
 
 # 📖 Overview
 
-CodeAlpha URL Shortener is a RESTful backend application built with **Node.js**, **Express.js**, and **SQLite** that converts long URLs into short, easy-to-share links.
+CodeAlpha URL Shortener is a full-stack web application that converts long URLs into short, shareable links.
 
-The project includes user authentication, custom aliases, expiration dates, analytics, and secure API endpoints protected using JWT authentication.
+The application features a modern React frontend and a lightweight Express.js backend with SQLite for data storage. Users can shorten URLs, create custom aliases, view previously generated links, delete unwanted URLs, and track click counts.
 
 ---
 
 # ✨ Features
 
-- 🔐 User Registration & Login
-- 🔑 JWT Authentication
-- 🔗 Generate Short URLs
-- ✏️ Custom URL Alias
-- ⏰ URL Expiration
-- 📊 Click Analytics
-- 👤 User-specific URL Management
-- 🚀 Automatic URL Redirection
-- 📁 RESTful API Architecture
-- 🛡️ Secure Password Hashing
-- ⚡ Centralized Error Handling
-- 🗄️ SQLite Database Integration
+- 🔗 Shorten long URLs
+- ✏️ Create custom URL aliases
+- 📋 View URL history
+- 🗑️ Delete shortened URLs
+- 📊 Track click counts
+- 🚀 Automatic redirection to original URLs
+- 💾 SQLite database storage
+- ⚡ Fast and lightweight REST API
+- 📱 Responsive user interface
 
 ---
 
 # 🛠️ Tech Stack
+
+## Frontend
+
+- React
+- Vite
+- Tailwind CSS
+- Axios
 
 ## Backend
 
@@ -54,43 +60,51 @@ The project includes user authentication, custom aliases, expiration dates, anal
 
 ## Database
 
-- SQLite
-- Sequelize ORM
+- SQLite (better-sqlite3)
 
-## Authentication
+## Additional Packages
 
-- JSON Web Token (JWT)
-- bcryptjs
+### Frontend
 
-## Other Packages
+- React Router DOM
+- Axios
+
+### Backend
 
 - NanoID
 - dotenv
 - cors
-- helmet
-- express-validator
 - nodemon
 
 ---
 
 # 📂 Project Structure
 
-```
-CodeAlpha_URLShortener
+```text
+URL-Shortener
 │
 ├── backend
 │   ├── config
 │   ├── controllers
 │   ├── database
 │   ├── middleware
-│   ├── models
 │   ├── routes
 │   ├── utils
-│   ├── app.js
-│   ├── server.js
-│   └── package.json
+│   ├── .env
+│   ├── .env.example
+│   ├── package.json
+│   └── server.js
 │
 ├── frontend
+│   ├── public
+│   ├── src
+│   ├── .env
+│   ├── .env.example
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.js
+│   ├── tailwind.config.js
+│   └── postcss.config.js
 │
 └── README.md
 ```
@@ -99,128 +113,126 @@ CodeAlpha_URLShortener
 
 # ⚙️ Installation
 
-## Clone Repository
+## 1. Clone the Repository
 
 ```bash
 git clone https://github.com/snehahaseja-code/CodeAlpha_URLShortener.git
 ```
 
-Move to project directory
+---
+
+## 2. Backend Setup
+
+Navigate to the backend folder.
 
 ```bash
-cd CodeAlpha_URLShortener/backend
+cd backend
 ```
 
-Install dependencies
+Install dependencies.
 
 ```bash
 npm install
 ```
 
-Create a `.env` file
+Create a `.env` file.
 
 ```env
 PORT=5000
 BASE_URL=http://localhost:5000
-JWT_SECRET=your_secret_key
 ```
 
-Run the project
-
-```bash
-npm run dev
-```
-
-or
+Start the backend server.
 
 ```bash
 npm start
 ```
 
+or
+
+```bash
+npm run dev
+```
+
+---
+
+## 3. Frontend Setup
+
+Open another terminal.
+
+Navigate to the frontend folder.
+
+```bash
+cd frontend
+```
+
+Install dependencies.
+
+```bash
+npm install
+```
+
+Run the development server.
+
+```bash
+npm run dev
+```
+
+The frontend will open in your browser (usually at `http://localhost:5173`).
+
 ---
 
 # 📡 API Endpoints
 
-## Authentication
-
 | Method | Endpoint | Description |
 |---------|----------|-------------|
-| POST | `/api/auth/register` | Register a new user |
-| POST | `/api/auth/login` | Login user |
-
----
-
-## URL Management
-
-| Method | Endpoint | Description |
-|---------|----------|-------------|
-| POST | `/api/urls` | Create Short URL |
-| GET | `/api/urls` | Get User URLs |
-| GET | `/api/urls/:id` | Get URL Details |
-| DELETE | `/api/urls/:id` | Delete URL |
-
----
-
-## Analytics
-
-| Method | Endpoint | Description |
-|---------|----------|-------------|
-| GET | `/api/urls/:id/analytics` | URL Analytics |
-
----
-
-## Redirect
-
-| Method | Endpoint | Description |
-|---------|----------|-------------|
-| GET | `/:shortCode` | Redirect to Original URL |
+| POST | `/api/shorten` | Create a shortened URL |
+| GET | `/api/urls` | Retrieve all shortened URLs |
+| DELETE | `/api/urls/:id` | Delete a shortened URL |
+| GET | `/:shortCode` | Redirect to the original URL |
 
 ---
 
 # 📊 Database
 
-The application uses **SQLite** with **Sequelize ORM**.
+The application uses **SQLite** for persistent storage.
 
-### Tables
-
-- Users
-- URLs
-
-Stored Information:
+Each URL record stores:
 
 - Original URL
 - Short Code
-- Custom Alias
-- Expiration Date
+- Custom Alias (if provided)
+- Generated Short URL
 - Click Count
-- User Information
+- Creation Date
 
 ---
 
 # 🧪 API Testing
 
-The REST APIs were tested using **Postman**.
+The backend APIs were tested using **Postman**.
 
-The project includes endpoints for:
+Tested functionalities include:
 
-- Authentication
 - URL Shortening
-- URL Analytics
-- Redirect
-- User Management
+- Custom Alias Creation
+- URL Listing
+- URL Deletion
+- URL Redirection
+- Click Count Tracking
 
 ---
 
 # 🚀 Future Improvements
 
 - QR Code Generation
-- Admin Dashboard
-- Password Reset
-- URL Categories
-- URL Expiration Notifications
+- URL Expiration Support
+- User Authentication
+- Search & Filter URLs
 - Advanced Analytics Dashboard
-- Rate Limiting per User
-- Export Analytics Reports
+- Export URL History
+- URL Categories
+- Custom Themes
 
 ---
 
@@ -246,7 +258,7 @@ https://www.linkedin.com/in/sneha-haseja
 
 **Domain:** Backend Development
 
-**Project:** URL Shortener REST API
+**Project:** URL Shortener Web Application
 
 ---
 
